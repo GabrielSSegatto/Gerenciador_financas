@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Finanças</title>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <!-- IMPORTANTE: adicionar imagem e títulos depois -->
+
+        {% if request.user.is_authenticated %}
+            <h2>Bem-vindo, {{ request.user.username }}</h2>
+            <a href="{% url 'logout' %}">Sair</a>
+        {% else %}
+            <a href="{% url 'login' %}">Entrar</a>
+            <a href="{% url 'cadastro' %}">Cadastrar</a>
+        {% endif %}
+    </header>
+
+    <main>
+        {% include 'messages.html' %}
+        <section>
+            {% block content %} <!-- Conteúdo da página --> {% endblock %}
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 MoneyFlow. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

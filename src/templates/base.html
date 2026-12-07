@@ -1,33 +1,35 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerenciador de Finanças</title>
+    <title>MoneyFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <!-- Cabeçalho -->
-    <header>
-        <!-- IMPORTANTE: adicionar imagem e títulos depois -->
-
+    <header class="topo">
         {% if request.user.is_authenticated %}
             <h2>Bem-vindo, {{ request.user.username }}</h2>
             <a href="{% url 'logout' %}">Sair</a>
         {% else %}
-            <a href="{% url 'login' %}">Entrar</a>
-            <a href="{% url 'cadastro' %}">Cadastrar</a>
+            <div class="marca">
+                <span class="marca-logo">M</span> MoneyFlow
+            </div>
+            <p class="slogan">Sua vida financeira, na mesma direção.</p>
         {% endif %}
     </header>
 
     <main>
         {% include 'messages.html' %}
-        <section>
-            {% block content %} <!-- Conteúdo da página --> {% endblock %}
-        </section>
+        {% block content %}{% endblock %}
     </main>
 
-    <footer class="main-footer">
-        <p>&copy; 2026 MoneyFlow. Todos os direitos reservados.</p>
+    <footer>
+        Mais clareza para o presente. Mais confiança para o futuro.
     </footer>
 </body>
 </html>

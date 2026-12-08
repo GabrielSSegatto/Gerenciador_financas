@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card card-largo">
+    <h1>Contas bancárias</h1>
+    <p class="subtitulo">Saldo total: <strong>R$ {{ total|floatformat:2 }}</strong></p>
+
+    {% if contas %}
+    <table class="tabela">
+        <thead>
+            <tr><th>Nome</th><th>Tipo</th><th class="num">Saldo</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for conta in contas %}
+            <tr>
+                <td>{{ conta.nome }}</td>
+                <td>{{ conta.get_tipo_display }}</td>
+                <td class="num">R$ {{ conta.saldo_atual|floatformat:2 }}</td>
+                <td class="acoes">
+                    <a href="{% url 'alterar_conta' conta.pk %}">Alterar</a>
+                    <a href="{% url 'excluir_conta' conta.pk %}">Excluir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="subtitulo">Você ainda não tem nenhuma conta.</p>
+    {% endif %}
+
+    <a href="{% url 'cadastrar_conta' %}" class="btn-primary btn-link">Nova conta</a>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ titulo }}</h1>
+    <p class="subtitulo">Tem certeza que deseja excluir <strong>{{ objeto }}</strong>? Esta ação não pode ser desfeita.</p>
+
+    {# Excluir é POST (e não um link GET), para ninguém apagar dados só abrindo uma URL. #}
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-primary btn-perigo">Sim, excluir</button>
+        <p class="link-voltar"><a href="{% url voltar %}">Cancelar</a></p>
+    </form>
+</div>
+{% endblock %}

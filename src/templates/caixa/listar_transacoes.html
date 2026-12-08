@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card card-largo">
+    <h1>Transações</h1>
+    <p class="subtitulo">Receitas e despesas. Cada lançamento atualiza o saldo da conta.</p>
+
+    {% if transacoes %}
+    <table class="tabela">
+        <thead>
+            <tr><th>Data</th><th>Conta</th><th>Categoria</th><th>Descrição</th><th class="num">Valor</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for t in transacoes %}
+            <tr>
+                <td>{{ t.data|date:"d/m/Y H:i" }}</td>
+                <td>{{ t.conta.nome }}</td>
+                <td>{{ t.categoria.nome }}</td>
+                <td>{{ t.descricao }}</td>
+                <td class="num valor-{{ t.categoria.natureza }}">
+                    {% if t.categoria.natureza == 'despesa' %}-{% endif %}R$ {{ t.valor|floatformat:2 }}
+                </td>
+                <td class="acoes">
+                    <a href="{% url 'alterar_transacao' t.pk %}">Alterar</a>
+                    <a href="{% url 'excluir_transacao' t.pk %}">Excluir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="subtitulo">Nenhuma transação registrada. Crie uma conta e uma categoria primeiro.</p>
+    {% endif %}
+
+    <a href="{% url 'cadastrar_transacao' %}" class="btn-primary btn-link">Nova transação</a>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card card-largo">
+    <h1>Categorias</h1>
+    <p class="subtitulo">Classifique suas receitas e despesas do jeito que fizer sentido para você.</p>
+
+    {% if categorias %}
+    <table class="tabela">
+        <thead>
+            <tr><th>Nome</th><th>Natureza</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for categoria in categorias %}
+            <tr>
+                <td>{{ categoria.nome }}</td>
+                <td><span class="selo selo-{{ categoria.natureza }}">{{ categoria.get_natureza_display }}</span></td>
+                <td class="acoes">
+                    <a href="{% url 'alterar_categoria' categoria.pk %}">Alterar</a>
+                    <a href="{% url 'excluir_categoria' categoria.pk %}">Excluir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="subtitulo">Você ainda não tem nenhuma categoria.</p>
+    {% endif %}
+
+    <a href="{% url 'cadastrar_categoria' %}" class="btn-primary btn-link">Nova categoria</a>
+</div>
+{% endblock %}

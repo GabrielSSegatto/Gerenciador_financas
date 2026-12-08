@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Template genérico: serve para conta, categoria e transação.
+     A view manda o "form", o "titulo" e o nome da URL para "voltar". -->
+<div class="card">
+    <h1>{{ titulo }}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+            {{ field.label_tag }}
+            {{ field }}
+            {% for error in field.errors %}
+                <small class="erro">{{ error }}</small>
+            {% endfor %}
+        {% endfor %}
+
+        {% for error in form.non_field_errors %}
+            <small class="erro">{{ error }}</small>
+        {% endfor %}
+
+        <button type="submit" class="btn-primary">Salvar</button>
+        <p class="link-voltar"><a href="{% url voltar %}">Cancelar</a></p>
+    </form>
+</div>
+{% endblock %}

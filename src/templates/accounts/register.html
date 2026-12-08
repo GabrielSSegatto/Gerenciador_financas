@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Nossa view usa o cadastroForm, que é como criaremos nosso usuarios, por isso o register é diferente ao login/ register do professor,
+    dessa forma não criamos os inputs, mas pedimos para o form criar-->
+
+<div class="card">
+    <h2>Seu futuro começa aqui</h2>
+    <p class="subtitulo">Crie sua conta e dê o primeiro passo para cuidar melhor do seu dinheiro.</p>
+
+    <nav class="tabs">
+        <a href="{% url 'login' %}" class="tab">Entrar</a>
+        <a href="{% url 'cadastro' %}" class="tab active">Criar conta</a> 
+    </nav>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %} <!-- Percorre todos os campos do CadastroForm-->
+            <p>
+                {{ field.label_tag }}<br> <!-- cria o label, com o label que definimos no Meta-->
+                {{ field }} <!-- aqui que o inpput é criado -->
+                {% for error in field.errors %}
+                    <br><small class="erro">{{ error }}</small>
+                {% endfor %}
+            </p>
+        {% endfor %}
+
+        
+
+        <button type="submit" class="btn-primary">Criar conta -></button>
+    </form>
+
+</div>
+
+{% endblock %}

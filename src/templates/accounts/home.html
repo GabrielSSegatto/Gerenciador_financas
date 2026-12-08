@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
 
 {% block content %}
-"Olá, {{ request.user.username }}
-
-{%endblock %}
+<div class="card">
+    <h1>Olá, {{ request.user.username }}</h1>
+    <p class="subtitulo">Escolha uma opção no menu para começar.</p>
+</div>
+{% endblock %}

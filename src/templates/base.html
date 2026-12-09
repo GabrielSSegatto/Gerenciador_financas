@@ -12,9 +12,14 @@
 </head>
 <body>
     <header class="topo">
-        {% if request.user.is_authenticated %}
+         {% if request.user.is_authenticated %}
             <h2>Bem-vindo, {{ request.user.username }}</h2>
-            <a href="{% url 'logout' %}">Sair</a>
+            <nav class="menu">
+                <a href="{% url 'listar_contas' %}">Contas</a>
+                <a href="{% url 'listar_categorias' %}">Categorias</a>
+                <a href="{% url 'listar_transacoes' %}">Transações</a>
+                <a href="{% url 'logout' %}">Sair</a>
+            </nav>
         {% else %}
             <div class="marca">
                 <span class="marca-logo">M</span> MoneyFlow

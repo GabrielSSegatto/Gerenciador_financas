@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card card-largo">
+    <h1>Ativos</h1>
+    <p class="subtitulo">Catálogo de ativos disponível para todos os usuários.</p>
+
+    {% if ativos %}
+    <table class="tabela">
+        <thead>
+            <tr><th>Ticker</th><th>Nome</th><th>Classe</th><th>Rendimento</th></tr>
+        </thead>
+        <tbody>
+            {% for ativo in ativos %}
+            <tr>
+                <td>{{ ativo.ticker }}</td>
+                <td>{{ ativo.nome }}</td>
+                <td>{{ ativo.get_classe_display }}</td>
+                <td>{% if ativo.indexador %}{{ ativo.taxa_rendimento|floatformat:2 }}% do {{ ativo.get_indexador_display }}{% else %}-{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="subtitulo">Nenhum ativo cadastrado ainda.</p>
+    {% endif %}
+
+    {% if request.user.is_staff %}
+        <a href="{% url 'cadastrar_ativo' %}" class="btn-primary btn-link">Novo ativo</a>
+    {% else %}
+        <p class="subtitulo">Não encontrou o ativo que procura? Peça a um administrador para cadastrá-lo.</p>   
+    {% endif %}
+    
+</div>
+{% endblock %}

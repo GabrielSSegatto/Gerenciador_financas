@@ -4,8 +4,8 @@ from .models import Categoria, ContaBancaria, Transacao
 
 
 class EstiloFormMixin:
-    """Coloca a classe 'form-control' (do style.css) em todos os campos de uma vez."""
-
+    # O Mixin é como se fosse uma classe abstrata, que não é instanciada, mas serve para outras classes herdarem dela.
+    # Cria a classe CSS 'form-control'
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for campo in self.fields.values():

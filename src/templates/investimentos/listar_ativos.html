@@ -8,15 +8,19 @@
     {% if ativos %}
     <table class="tabela">
         <thead>
-            <tr><th>Ticker</th><th>Nome</th><th>Classe</th><th>Rendimento</th></tr>
+            <tr><th>Ticker</th><th>Nome</th><th>Classe</th><th>Rendimento</th><th class="num">Cotação</th><th></th></tr>
         </thead>
         <tbody>
             {% for ativo in ativos %}
             <tr>
-                <td>{{ ativo.ticker }}</td>
+                <td><strong>{{ ativo.ticker }}</strong></td>
                 <td>{{ ativo.nome }}</td>
                 <td>{{ ativo.get_classe_display }}</td>
                 <td>{% if ativo.indexador %}{{ ativo.taxa_rendimento|floatformat:2 }}% do {{ ativo.get_indexador_display }}{% else %}-{% endif %}</td>
+                <td class="num">{% if ativo.ultimo_preco %}R$ {{ ativo.ultimo_preco|floatformat:2 }}{% else %}-{% endif %}</td>
+                <td class="acoes">
+                    <a href="{% url 'cadastrar_ordem' %}?ativo={{ ativo.pk }}">Nova ordem</a>
+                </td>
             </tr>
             {% endfor %}
         </tbody>
@@ -28,8 +32,8 @@
     {% if request.user.is_staff %}
         <a href="{% url 'cadastrar_ativo' %}" class="btn-primary btn-link">Novo ativo</a>
     {% else %}
-        <p class="subtitulo">Não encontrou o ativo que procura? Peça a um administrador para cadastrá-lo.</p>   
+        <p class="subtitulo">Não encontrou o ativo que procura? Peça a um administrador para cadastrá-lo.</p>
     {% endif %}
-    
+
 </div>
 {% endblock %}

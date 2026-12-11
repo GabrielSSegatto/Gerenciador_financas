@@ -58,8 +58,8 @@ def excluir_conta(request, id):
         try:
             conta.delete()
             messages.success(request, 'Conta excluída com sucesso.')
-        except ProtectedError:  # on_delete=PROTECT: ainda existem transações nela
-            messages.error(request, 'Não é possível excluir: esta conta tem transações.')
+        except ProtectedError:  # on_delete=PROTECT: ainda existem transações ou ordens nela
+            messages.error(request, 'Não é possível excluir: esta conta tem transações ou ordens vinculadas.')
         return redirect('listar_contas')
     return render(request, 'caixa/excluir.html', {
         'objeto': conta, 'titulo': 'Excluir conta', 'voltar': 'listar_contas',

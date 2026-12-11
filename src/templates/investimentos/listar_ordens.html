@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card card-largo">
+    <h1>Ordens de investimento</h1>
+    <p class="subtitulo">Histórico de compras e vendas. Cada ordem movimenta o saldo da conta escolhida.</p>
+
+    {% if ordens %}
+    <table class="tabela">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Ativo</th>
+                <th>Conta</th>
+                <th class="num">Qtd.</th>
+                <th class="num">Preço unit.</th>
+                <th class="num">Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for o in ordens %}
+            <tr>
+                <td>{{ o.data|date:"d/m/Y H:i" }}</td>
+                <td>
+                    <span class="selo {% if o.tipo == 'compra' %}selo-despesa{% else %}selo-receita{% endif %}">
+                        {{ o.get_tipo_display }}
+                    </span>
+                </td>
+                <td><strong>{{ o.ativo.ticker }}</strong></td>
+                <td>{{ o.conta.nome }}</td>
+                <td class="num">{{ o.quantidade|floatformat:"-8" }}</td>
+                <td class="num">R$ {{ o.preco_unitario|floatformat:2 }}</td>
+                <td class="num {% if o.tipo == 'compra' %}valor-despesa{% else %}valor-receita{% endif %}">
+                    {% if o.tipo == 'compra' %}-{% endif %}R$ {{ o.valor_total|floatformat:2 }}
+                </td>
+                <td class="acoes">
+                    <a href="{% url 'excluir_ordem' o.pk %}">Excluir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="subtitulo">Nenhuma ordem registrada ainda.</p>
+    {% endif %}
+
+    <a href="{% url 'cadastrar_ordem' %}" class="btn-primary btn-link">Nova ordem</a>
+    <p class="link-voltar"><a href="{% url 'carteira' %}">Voltar para a carteira</a></p>
+</div>
+{% endblock %}

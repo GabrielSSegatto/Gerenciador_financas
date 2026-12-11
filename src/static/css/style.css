@@ -286,6 +286,7 @@ footer {
 /* ===== Menu do topo (usuário logado) ===== */
 .menu {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
     margin-top: 12px;
@@ -296,4 +297,138 @@ footer {
     color: var(--cor-primaria);
     text-decoration: none;
     font-weight: 500;
+}
+
+/* ===== Carteira e Dashboard Patrimonial (UC07 / UC08) ===== */
+.resumo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.resumo-box {
+    padding: 18px 20px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    background: #FAFBFD;
+}
+
+.resumo-destaque {
+    border-color: rgba(79, 70, 229, 0.25);
+    background: rgba(79, 70, 229, 0.05);
+}
+
+.resumo-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--cor-texto-suave);
+    margin-bottom: 6px;
+}
+
+.resumo-valor {
+    display: block;
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.resumo-valor small {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.texto-suave {
+    color: var(--cor-texto-suave);
+    font-size: 12px;
+}
+
+.aviso-suave {
+    margin: 0 0 20px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #FEF9C3;
+    color: #854D0E;
+    font-size: 13px;
+}
+
+.bloco-secao {
+    margin-top: 28px;
+}
+
+.bloco-secao h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.barra-alocacao {
+    display: flex;
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #ECEEF5;
+}
+
+.barra-caixa {
+    background: #10B981;
+}
+
+.barra-investido {
+    background: #F59E0B;
+}
+
+.legenda-linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--cor-texto-suave);
+}
+
+.ponto {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.ponto-total { background: var(--cor-primaria); }
+.ponto-caixa { background: #10B981; }
+.ponto-investido { background: #F59E0B; }
+
+.grafico-container {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.grafico-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.atalhos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.atalhos-grid .btn-link {
+    margin-top: 0;
+}
+
+.btn-secundario {
+    background: #1B2036;
+}
+
+.btn-secundario:hover {
+    background: #2D3557;
 }

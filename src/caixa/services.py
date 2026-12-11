@@ -11,9 +11,40 @@ Garantia importante do projeto: "saldo e histórico não podem ficar inconsisten
 - select_for_update(): trava a linha da conta no banco até o bloco terminar, para
   dois pedidos ao mesmo tempo não lerem o mesmo saldo e um sobrescrever o outro.
 """
+from decimal import Decimal, ROUND_HALF_UP
+
+from django.core.exceptions import ValidationError
 from django.db import transaction
 
 from .models import ContaBancaria
+
+
+def _arredondar_reais(valor):
+    return Decimal(valor).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+
+
+@transaction.atomic
+def creditar_conta(conta_id, valor):
+    """Soma um valor positivo ao saldo da conta com lock de linha."""
+    quantia = _arredondar_reais(valor)
+    if quantia <= Decimal('0.00'):
+        raise ValidationError('O valor para crédito deve ser maior que zero.')
+    conta = ContaBancaria.objects.select_for_update().get(pk=conta_id)
+    conta.saldo_atual += quantia
+    conta.save(update_fields=['saldo_atual'])
+    return conta
+
+
+@transaction.atomic
+def debitar_conta(conta_id, valor):
+    """Subtrai um valor positivo do saldo da conta com lock de linha."""
+    quantia = _arredondar_reais(valor)
+    if quantia <= Decimal('0.00'):
+        raise ValidationError('O valor para débito deve ser maior que zero.')
+    conta = ContaBancaria.objects.select_for_update().get(pk=conta_id)
+    conta.saldo_atual -= quantia
+    conta.save(update_fields=['saldo_atual'])
+    return conta
 
 
 @transaction.atomic

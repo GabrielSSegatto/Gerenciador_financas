@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card card-largo">
+    <h1>Histórico patrimonial</h1>
+    <p class="subtitulo">Registros diários consolidados do seu saldo em caixa e da sua carteira de investimentos.</p>
+
+    {% if historicos %}
+    <table class="tabela">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th class="num">Total em caixa</th>
+                <th class="num">Total investido</th>
+                <th class="num">Patrimônio líquido</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for h in historicos %}
+            <tr>
+                <td>{{ h.data|date:"d/m/Y" }}</td>
+                <td class="num">R$ {{ h.total_caixa|floatformat:2 }}</td>
+                <td class="num">R$ {{ h.total_investido|floatformat:2 }}</td>
+                <td class="num"><strong>R$ {{ h.patrimonio_liquido|floatformat:2 }}</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="subtitulo">Ainda não há snapshots registrados.</p>
+    {% endif %}
+
+    <form method="post" action="{% url 'registrar_snapshot' %}" style="margin-top: 24px;">
+        {% csrf_token %}
+        <button type="submit" class="btn-primary">Atualizar snapshot de hoje</button>
+    </form>
+    <p class="link-voltar"><a href="{% url 'dashboard' %}">Voltar para o dashboard</a></p>
+</div>
+{% endblock %}

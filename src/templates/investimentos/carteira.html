@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card card-largo">
+    <h1>Minha carteira</h1>
+    <p class="subtitulo">Posição consolidada a partir das suas ordens de compra e venda.</p>
+
+    <div class="resumo-grid">
+        <div class="resumo-box">
+            <span class="resumo-label">Total investido</span>
+            <strong class="resumo-valor">R$ {{ resumo.total_investido|floatformat:2 }}</strong>
+        </div>
+        <div class="resumo-box">
+            <span class="resumo-label">Custo de aquisição</span>
+            <strong class="resumo-valor">R$ {{ resumo.total_custo|floatformat:2 }}</strong>
+        </div>
+        <div class="resumo-box">
+            <span class="resumo-label">Resultado</span>
+            <strong class="resumo-valor {% if resumo.resultado_total > 0 %}valor-receita{% elif resumo.resultado_total < 0 %}valor-despesa{% endif %}">
+                R$ {{ resumo.resultado_total|floatformat:2 }}
+                <small>({{ resumo.rentabilidade_total_pct|floatformat:2 }}%)</small>
+            </strong>
+        </div>
+    </div>
+
+    {% if cotacoes_desatualizadas %}
+        <p class="aviso-suave">
+            Aviso: Cotações de mercado desatualizadas por instabilidade no provedor de dados. Exibindo o último valor salvo.
+        </p>
+    {% elif resumo.tem_cotacao_offline %}
+        <p class="aviso-suave">
+            Ativos marcados com * ainda não possuem cotação gravada e usam o preço médio de aquisição.
+        </p>
+    {% endif %}
+
+    {% if resumo.posicoes %}
+    <table class="tabela">
+        <thead>
+            <tr>
+                <th>Ativo</th>
+                <th>Classe</th>
+                <th class="num">Qtd.</th>
+                <th class="num">Preço médio</th>
+                <th class="num">Preço atual</th>
+                <th class="num">Valor atual</th>
+                <th class="num">Resultado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in resumo.posicoes %}
+            <tr>
+                <td><strong>{{ p.ativo.ticker }}</strong><br><small class="texto-suave">{{ p.ativo.nome }}</small></td>
+                <td>{{ p.ativo.get_classe_display }}</td>
+                <td class="num">{{ p.quantidade_fmt }}</td>
+                <td class="num">R$ {{ p.preco_medio|floatformat:2 }}</td>
+                <td class="num">
+                    R$ {{ p.preco_atual|floatformat:2 }}{% if p.usando_preco_medio %}*{% endif %}
+                </td>
+                <td class="num"><strong>R$ {{ p.valor_atual|floatformat:2 }}</strong></td>
+                <td class="num {% if p.resultado > 0 %}valor-receita{% elif p.resultado < 0 %}valor-despesa{% endif %}">
+                    R$ {{ p.resultado|floatformat:2 }}
+                </td>
+                <td class="acoes">
+                    <a href="{% url 'cadastrar_ordem' %}?ativo={{ p.ativo.pk }}">Negociar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="subtitulo">Você ainda não possui ativos em custódia. Registre sua primeira ordem de compra.</p>
+    {% endif %}
+
+    <div class="acoes-rodape">
+        <div class="atalhos-grid">
+            <a href="{% url 'cadastrar_ordem' %}" class="btn-primary btn-link">Nova ordem</a>
+            <form method="post" action="{% url 'atualizar_cotacoes' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-primary btn-secundario">Atualizar cotações</button>
+            </form>
+        </div>
+        <p class="link-voltar">
+            <a href="{% url 'listar_ordens' %}">Ver histórico completo de ordens</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

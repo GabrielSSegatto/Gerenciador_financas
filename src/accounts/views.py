@@ -7,7 +7,7 @@ from .forms import CadastroForm
 
 @login_required(login_url='login')
 def home(request):
-    return render(request, 'accounts/home.html')
+    return redirect('dashboard')
 
 def register_view(request):
     if request.method == 'POST':

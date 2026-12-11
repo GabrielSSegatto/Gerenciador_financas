@@ -40,10 +40,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
+    'rest_framework.authtoken',
+    'drf_spectacular',
     'accounts',
     'caixa',
     'investimentos',
     'patrimonio',
+    'api',
 ]
 
 MIDDLEWARE = [
@@ -124,4 +128,34 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+
+# Cotações externas (UC09 Brapi / UC10 CoinGecko)
+BRAPI_TOKEN = env('BRAPI_TOKEN', default='')
+COTACOES_TIMEOUT = env.int('COTACOES_TIMEOUT', default=3)
+COTACOES_CACHE_MINUTOS = env.int('COTACOES_CACHE_MINUTOS', default=10)
+
+# Django REST Framework (API própria)
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'MoneyFlow API',
+    'DESCRIPTION': (
+        'API REST do MoneyFlow para consulta de dados financeiros e lançamento de '
+        'transações (preparada para integrações como bot do Telegram).\n\n'
+        '**Como autenticar no Swagger:**\n'
+        '1. Obtenha seu token em `POST /api/token/` (ou copie o token gerado por `popular_banco`).\n'
+        '2. Clique em **Authorize** no topo e informe `Token SEU_TOKEN_AQUI`.'
+    ),
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
 }

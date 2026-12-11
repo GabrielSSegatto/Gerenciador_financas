@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="card card-largo">
+    <h1>Dashboard patrimonial</h1>
+    <p class="subtitulo">Visão consolidada do seu caixa e da sua carteira de investimentos.</p>
+
+    <div class="resumo-grid">
+        <div class="resumo-box resumo-destaque">
+            <span class="resumo-label">Patrimônio líquido</span>
+            <strong class="resumo-valor">R$ {{ resumo.patrimonio_liquido|floatformat:2 }}</strong>
+        </div>
+        <div class="resumo-box">
+            <span class="resumo-label">Total em caixa</span>
+            <strong class="resumo-valor">R$ {{ resumo.total_caixa|floatformat:2 }}</strong>
+            <small class="texto-suave">{{ resumo.pct_caixa|floatformat:1 }}% do total</small>
+        </div>
+        <div class="resumo-box">
+            <span class="resumo-label">Total investido</span>
+            <strong class="resumo-valor">R$ {{ resumo.total_investido|floatformat:2 }}</strong>
+            <small class="texto-suave">{{ resumo.pct_investido|floatformat:1 }}% do total</small>
+        </div>
+    </div>
+
+    {% if cotacoes_desatualizadas %}
+        <p class="aviso-suave">
+            Aviso: Cotações de mercado desatualizadas por instabilidade no provedor de dados. Exibindo o último valor salvo.
+        </p>
+    {% elif resumo.tem_cotacao_offline %}
+        <p class="aviso-suave">
+            Alguns ativos ainda não possuem cotação gravada e usam o preço médio de aquisição.
+        </p>
+    {% endif %}
+
+    {% if resumo.pct_caixa > 0 or resumo.pct_investido > 0 %}
+    <div class="bloco-secao">
+        <h3>Alocação do patrimônio</h3>
+        <div class="barra-alocacao" aria-label="Alocação entre caixa e investimentos">
+            <div class="barra-caixa" style="width: {{ resumo.pct_caixa|stringformat:'f' }}%;"></div>
+            <div class="barra-investido" style="width: {{ resumo.pct_investido|stringformat:'f' }}%;"></div>
+        </div>
+        <div class="legenda-linha">
+            <span><i class="ponto ponto-caixa"></i> Caixa ({{ resumo.pct_caixa|floatformat:1 }}%)</span>
+            <span><i class="ponto ponto-investido"></i> Investimentos ({{ resumo.pct_investido|floatformat:1 }}%)</span>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if resumo.por_classe %}
+    <div class="bloco-secao">
+        <h3>Investimentos por classe</h3>
+        <table class="tabela">
+            <thead>
+                <tr><th>Classe</th><th class="num">Valor</th><th class="num">Participação</th></tr>
+            </thead>
+            <tbody>
+                {% for item in resumo.por_classe %}
+                <tr>
+                    <td>{{ item.classe }}</td>
+                    <td class="num">R$ {{ item.valor|floatformat:2 }}</td>
+                    <td class="num">{{ item.percentual|floatformat:1 }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    <div class="bloco-secao">
+        <h3>Evolução patrimonial</h3>
+        <div id="grafico-patrimonio" class="grafico-container"></div>
+        <div class="legenda-linha">
+            <span><i class="ponto ponto-total"></i> Patrimônio líquido</span>
+            <span><i class="ponto ponto-caixa"></i> Caixa</span>
+            <span><i class="ponto ponto-investido"></i> Investimentos</span>
+        </div>
+    </div>
+
+    <div class="bloco-secao">
+        <h3>Últimos registros diários</h3>
+        {% if historicos_recentes %}
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th class="num">Caixa</th>
+                    <th class="num">Investimentos</th>
+                    <th class="num">Patrimônio líquido</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for h in historicos_recentes %}
+                <tr>
+                    <td>{{ h.data|date:"d/m/Y" }}</td>
+                    <td class="num">R$ {{ h.total_caixa|floatformat:2 }}</td>
+                    <td class="num">R$ {{ h.total_investido|floatformat:2 }}</td>
+                    <td class="num"><strong>R$ {{ h.patrimonio_liquido|floatformat:2 }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="subtitulo">Nenhum histórico registrado ainda.</p>
+        {% endif %}
+    </div>
+
+    <div class="atalhos-grid">
+        <a href="{% url 'cadastrar_transacao' %}" class="btn-primary btn-link">Nova transação</a>
+        <a href="{% url 'cadastrar_ordem' %}" class="btn-primary btn-link btn-secundario">Nova ordem</a>
+    </div>
+    <p class="link-voltar">
+        <a href="{% url 'historico_patrimonial' %}">Ver histórico patrimonial completo</a>
+    </p>
+</div>
+
+{{ serie_grafico|json_script:"dados-patrimonio" }}
+<script src="{% static 'js/grafico_patrimonio.js' %}"></script>
+{% endblock %}

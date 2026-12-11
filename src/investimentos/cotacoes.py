@@ -2,12 +2,7 @@
 Integração com APIs externas de cotações (UC09 Brapi e UC10 CoinGecko).
 
 Características:
-- Timeout curto (padrão 3s, configurável via COTACOES_TIMEOUT).
-- Cache baseado em Ativo.ultimo_preco_em (padrão 10 min) para evitar rate-limit.
-- Execução paralela das requisições HTTP (B3 + Cripto) com ThreadPoolExecutor,
-  gravando no banco na thread principal para manter compatibilidade transacional.
-- Fallback seguro: qualquer erro de rede/HTTP/parsing é registrado e mantém o
-  último preço salvo no banco sem derrubar a aplicação.
+- Timeout (padrão 3s, configurável via COTACOES_TIMEOUT) no setiings.
 """
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
@@ -24,8 +19,6 @@ logger = logging.getLogger(__name__)
 
 BRAPI_URL = 'https://brapi.dev/api/quote/{ticker}'
 COINGECKO_URL = 'https://api.coingecko.com/api/v3/simple/price'
-
-QUATRO_CASAS = Decimal('0.0001')
 
 # Mapeamento de tickers comuns para os IDs usados pela API da CoinGecko
 COINGECKO_IDS = {
@@ -63,7 +56,7 @@ def _para_decimal_preco(valor):
     if valor is None:
         return None
     try:
-        dec = Decimal(str(valor)).quantize(QUATRO_CASAS, rounding=ROUND_HALF_UP)
+        dec = Decimal(str(valor)).quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)
     except (InvalidOperation, ValueError, TypeError):
         return None
     return dec if dec > Decimal('0') else None
